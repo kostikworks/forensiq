@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"encoding/json"
 	"log"
 	"net/http"
 )
@@ -13,7 +13,14 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	fmt.Fprintln(w, `{"status":"ok"}`)
+	err := json.NewEncoder(w).Encode(map[string]string{
+		"status": "ok",
+	})
+	if err != nil {
+		http.Error(w, "internal server error", http.StatusInternalServerError)
+		return
+	}
+
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -23,7 +30,14 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	fmt.Fprintln(w, `{"message":"welcome to diagnostic users api"}`)
+	err := json.NewEncoder(w).Encode(map[string]string{
+		"message": "welcome to diagnostic users api",
+	})
+	if err != nil {
+		http.Error(w, "internal server error", http.StatusInternalServerError)
+		return
+	}
+
 }
 
 func main() {
